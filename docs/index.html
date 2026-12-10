@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BaldFade MCP Server — Connect AI Assistants to 41 Bald &amp; Fade Styles + Norwood Info</title>
+    <meta
+      name="description"
+      content="Official remote, read-only Streamable HTTP MCP server for BaldFade (net.baldfade/baldfade). Connect Claude Code, Cursor, VS Code, or ChatGPT with no API key."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#050505" />
+    <link rel="canonical" href="https://hommerzz.github.io/baldfade-mcp/" />
+    <link rel="icon" type="image/png" href="https://baldfade.net/logo-mark.png" />
+    <link rel="alternate" type="text/plain" href="https://hommerzz.github.io/baldfade-mcp/llms.txt" title="LLMs Guide" />
+    <link rel="alternate" type="application/json" href="https://hommerzz.github.io/baldfade-mcp/tools.json" title="MCP Tools and Style Catalog" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BaldFade MCP Server" />
+    <meta property="og:title" content="BaldFade MCP Server — 41 Bald &amp; Fade Styles + Norwood Info for AI Assistants" />
+    <meta
+      property="og:description"
+      content="Connect Claude Code, Cursor, VS Code, Claude Desktop, or ChatGPT to https://baldfade.net/api/mcp. Free, read-only Streamable HTTP MCP server with no API key."
+    />
+    <meta property="og:url" content="https://hommerzz.github.io/baldfade-mcp/" />
+    <meta property="og:image" content="https://baldfade.net/og/mcp.jpg" />
+    <meta property="og:image:alt" content="BaldFade MCP Server documentation preview" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BaldFade MCP Server — Connect AI Assistants to BaldFade" />
+    <meta
+      name="twitter:description"
+      content="Remote, read-only Streamable HTTP MCP server for BaldFade (net.baldfade/baldfade). List 41 bald, buzz cut, and fade styles plus Norwood self-check info."
+    />
+    <meta name="twitter:image" content="https://baldfade.net/og/mcp.jpg" />
+
+    <!-- Fonts (swap for instant paint & zero CLS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Structured Data (SEO + GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebAPI",
+            "@id": "https://hommerzz.github.io/baldfade-mcp/#api",
+            "name": "BaldFade MCP Server",
+            "alternateName": "net.baldfade/baldfade",
+            "description": "Remote, read-only Model Context Protocol (MCP) server over Streamable HTTP exposing list_styles (41 bald, buzz cut, and fade styles) and norwood_info for BaldFade.",
+            "url": "https://baldfade.net/api/mcp",
+            "documentation": "https://baldfade.net/mcp",
+            "termsOfService": "https://baldfade.net/terms",
+            "isAccessibleForFree": true,
+            "provider": {
+              "@type": "Organization",
+              "name": "BaldFade",
+              "url": "https://baldfade.net",
+              "logo": "https://baldfade.net/logo-mark.png",
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "email": "support@baldfade.net",
+                "contactType": "customer support"
+              }
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://hommerzz.github.io/baldfade-mcp/#software",
+            "name": "BaldFade MCP Server",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Cross-platform",
+            "softwareVersion": "1.0.0",
+            "url": "https://hommerzz.github.io/baldfade-mcp/",
+            "codeRepository": "https://github.com/hommerzz/baldfade-mcp",
+            "license": "https://github.com/hommerzz/baldfade-mcp/blob/main/LICENSE",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "HowTo",
+            "name": "How to connect BaldFade MCP Server to Claude Code, Cursor, or VS Code",
+            "description": "Connect any MCP-compatible AI assistant to BaldFade's remote Streamable HTTP endpoint in under 30 seconds without an API key.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "name": "Copy the BaldFade MCP endpoint",
+                "text": "Use https://baldfade.net/api/mcp with the Streamable HTTP transport and no authentication."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Add the server to your MCP client",
+                "text": "Run claude mcp add --transport http baldfade https://baldfade.net/api/mcp for Claude Code, or add the url to ~/.cursor/mcp.json or .vscode/mcp.json."
+              },
+              {
+                "@type": "HowToStep",
+                "name": "Call list_styles or norwood_info",
+                "text": "Ask your assistant to list BaldFade bald, buzz cut, or fade hairstyles by gender, or explain how the browser-based Norwood Hairline Self-Check works."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does the BaldFade MCP server require an API key or account?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. https://baldfade.net/api/mcp is a free, public, read-only Streamable HTTP MCP server requiring no API key, OAuth flow, or account."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I upload photos or generate images through the BaldFade MCP server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The MCP server is strictly read-only and never receives photos or processes payments. Portrait uploads and HD AI hairstyle previews are generated directly on https://baldfade.net ($4.99 per single image with no account, or credit packs from $2.50/image)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What tools does the BaldFade MCP server expose?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It exposes two read-only tools: list_styles (returns up to 41 bald, buzz cut, fade, and taper hairstyles with optional male/female gender filtering and direct style URLs) and norwood_info (explains how the browser-based Norwood Hairline Self-Check works and its non-diagnostic limits)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How many hairstyles are available for men and women?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "BaldFade lists 41 hairstyles in total: 41 styles for male and 40 styles for female (bald-fade-ice-pick-sideburns is male-only)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the Norwood Hairline Self-Check a medical diagnosis?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. norwood_info explicitly sets is_diagnosis to false. The tool runs locally in the browser using face landmarks, segmentation, and geometric rules to give an illustrative estimate only."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which MCP clients are supported?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Claude Code, Cursor, VS Code (GitHub Copilot), Windsurf, Cline, Gemini CLI, ChatGPT, Claude.ai, and stdio-only clients such as Claude Desktop via npx -y mcp-remote."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much do AI hairstyle previews cost on baldfade.net?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Using the MCP server is free. Generating an HD preview on baldfade.net costs $4.99 USD per single image with no account needed, or signed-in users can buy credit packs: 3 for $9.99, 5 for $14.99, or 10 for $24.99 (from $2.50/image, valid 365 days). Photos that fail input review are not charged."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is BaldFade's Official MCP Registry identifier?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "net.baldfade/baldfade (version 1.0.0), published under schema 2025-12-11 with Streamable HTTP transport."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "BaldFade",
+                "item": "https://baldfade.net/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "MCP Server",
+                "item": "https://baldfade.net/mcp"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Interactive Docs & Playground",
+                "item": "https://hommerzz.github.io/baldfade-mcp/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="BaldFade MCP Server home">
+          <img
+            src="https://baldfade.net/logo-mark.png"
+            alt="BaldFade logo"
+            width="28"
+            height="28"
+            decoding="async"
+          />
+          <span>BALDFADE</span>
+          <span class="brand-tag">MCP v1.0.0</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#connect"><span class="nav-index">[01]</span>Connect</a>
+          <a href="#tools"><span class="nav-index">[02]</span>Tools</a>
+          <a href="#playground"><span class="nav-index">[03]</span>Playground</a>
+          <a href="#styles"><span class="nav-index">[04]</span>41 Styles</a>
+          <a href="#faq"><span class="nav-index">[05]</span>FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn-secondary btn-sm" href="https://github.com/hommerzz/baldfade-mcp" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a class="btn btn-primary btn-sm" href="https://baldfade.net" target="_blank" rel="noopener">
+            Try BaldFade
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- HERO -->
+      <section id="top" class="hero">
+        <div class="container">
+          <p class="hero-eyebrow">[MCP_REGISTRY // net.baldfade/baldfade]</p>
+          <h1>Remote MCP Server for BaldFade Hairstyle Previews.</h1>
+          <p class="hero-lead">
+            Connect Claude Code, Cursor, VS Code, Claude Desktop, Gemini CLI, or ChatGPT to
+            <strong>BaldFade</strong> over stateless Streamable HTTP. Query all
+            <strong>41 bald, buzz cut, and fade hairstyles</strong> by gender and retrieve grounded
+            <strong>Norwood Hairline Self-Check</strong> reference information — read-only, free, and
+            with zero API key setup.
+          </p>
+
+          <div class="endpoint-bar" role="region" aria-label="MCP Endpoint URL">
+            <span class="endpoint-label">Streamable HTTP</span>
+            <code class="endpoint-url" id="endpoint-url">https://baldfade.net/api/mcp</code>
+            <button type="button" class="btn btn-primary btn-sm" id="copy-endpoint-btn">
+              Copy endpoint
+            </button>
+          </div>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#connect">Connect your client</a>
+            <a class="btn btn-secondary" href="#playground">Test live JSON-RPC</a>
+            <a class="btn btn-secondary" href="./llms.txt">llms.txt</a>
+            <a class="btn btn-secondary" href="https://baldfade.net/mcp" target="_blank" rel="noopener">
+              Official baldfade.net/mcp
+            </a>
+          </div>
+
+          <dl class="facts-strip" aria-label="Server quick facts">
+            <div class="fact-item">
+              <dt class="fact-k">Authentication</dt>
+              <dd class="fact-v">None (No API key)</dd>
+            </div>
+            <div class="fact-item">
+              <dt class="fact-k">Transport</dt>
+              <dd class="fact-v">Streamable HTTP · Stateless</dd>
+            </div>
+            <div class="fact-item">
+              <dt class="fact-k">Safety Annotations</dt>
+              <dd class="fact-v">readOnlyHint: true</dd>
+            </div>
+            <div class="fact-item">
+              <dt class="fact-k">Style Coverage</dt>
+              <dd class="fact-v">41 Male · 40 Female</dd>
+            </div>
+            <div class="fact-item">
+              <dt class="fact-k">Photo Uploads via MCP</dt>
+              <dd class="fact-v">None (Web app only)</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- [01] CONNECT -->
+      <section id="connect" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">[01] Quick Connect</p>
+              <h2>Add BaldFade to any MCP client in 15 seconds</h2>
+              <p class="section-desc">
+                Choose your AI client below to copy a verified configuration snippet. No tokens, no
+                OAuth callback, and no local server installation needed for HTTP-capable clients.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="tablist" role="tablist" aria-label="MCP client setup options" id="client-tablist">
+              <button type="button" class="tab-btn" role="tab" id="tab-claude-code" aria-selected="true" aria-controls="client-tabpanel" data-client="claude-code">Claude Code</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-cursor" aria-selected="false" aria-controls="client-tabpanel" data-client="cursor">Cursor</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-vscode" aria-selected="false" aria-controls="client-tabpanel" data-client="vscode">VS Code</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-windsurf" aria-selected="false" aria-controls="client-tabpanel" data-client="windsurf">Windsurf</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-claude-desktop" aria-selected="false" aria-controls="client-tabpanel" data-client="claude-desktop">Claude Desktop</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-gemini-cli" aria-selected="false" aria-controls="client-tabpanel" data-client="gemini-cli">Gemini CLI</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-web-connectors" aria-selected="false" aria-controls="client-tabpanel" data-client="web-connectors">ChatGPT / Claude.ai</button>
+              <button type="button" class="tab-btn" role="tab" id="tab-curl" aria-selected="false" aria-controls="client-tabpanel" data-client="curl">cURL</button>
+            </div>
+
+            <div class="tab-panel" role="tabpanel" id="client-tabpanel" aria-labelledby="tab-claude-code">
+              <div class="tab-meta">
+                <span class="tab-path" id="client-path">Terminal command</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-client-btn">Copy snippet</button>
+              </div>
+              <pre class="code-block"><code id="client-code">claude mcp add --transport http baldfade https://baldfade.net/api/mcp</code></pre>
+              <p class="tab-note" id="client-note">
+                Adds the remote Streamable HTTP server directly to Claude Code with no API key.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [02] TOOLS -->
+      <section id="tools" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">[02] Tool Contracts</p>
+              <h2>Two verified, read-only MCP tools</h2>
+              <p class="section-desc">
+                Both tools return structured JSON (`structuredContent`) alongside text output and
+                explicitly declare <code>readOnlyHint: true</code> and <code>openWorldHint: false</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="tools-grid">
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">list_styles</h3>
+                <div class="badges">
+                  <span class="badge badge-ok">readOnlyHint: true</span>
+                  <span class="badge">openWorldHint: false</span>
+                </div>
+              </div>
+              <p>
+                Lists all hairstyles BaldFade can preview on a portrait photo (bald, buzz cut, skin
+                fades, drop fades, burst fades, tapers, crops, and specialty cuts), optionally
+                filtered by gender, with canonical links to each style page on <code>baldfade.net</code>.
+              </p>
+              <table class="meta-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Input</th>
+                    <td><code>gender?: "male" | "female"</code> (optional)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Output</th>
+                    <td><code>{ styles: [{ slug, name, genders, page_url }] }</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Coverage</th>
+                    <td>41 total · 41 male · 40 female</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Side effects</th>
+                    <td>None. Does not upload photos or charge payments.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">norwood_info</h3>
+                <div class="badges">
+                  <span class="badge badge-ok">readOnlyHint: true</span>
+                  <span class="badge">is_diagnosis: false</span>
+                </div>
+              </div>
+              <p>
+                Explains how the browser-based BaldFade Norwood Hairline Self-Check works (face
+                landmarks, hair/skin segmentation, geometric rules) and clearly states its
+                non-diagnostic limitations, with a link to <code>https://baldfade.net/norwood-test</code>.
+              </p>
+              <table class="meta-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Input</th>
+                    <td><code>{}</code> (no parameters)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Output</th>
+                    <td><code>{ summary, how_it_works[], limits, is_diagnosis, url }</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Medical scope</th>
+                    <td>Illustrative geometric estimate only; not a diagnosis.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Privacy</th>
+                    <td>Browser tool analyzes selected photos locally on device.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- [03] LIVE PLAYGROUND -->
+      <section id="playground" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">[03] Interactive Verification</p>
+              <h2>Live Streamable HTTP MCP Playground</h2>
+              <p class="section-desc">
+                Send a real JSON-RPC 2.0 request straight from your browser to
+                <code>https://baldfade.net/api/mcp</code> (CORS enabled) and inspect the live payload
+                and response latency.
+              </p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="playground-controls">
+              <div class="field">
+                <label for="pg-method">RPC Request</label>
+                <select id="pg-method" class="select">
+                  <option value="tools/list">tools/list — Discover tools</option>
+                  <option value="list_styles">tools/call — list_styles</option>
+                  <option value="norwood_info">tools/call — norwood_info</option>
+                  <option value="initialize">initialize — Handshake</option>
+                </select>
+              </div>
+
+              <div class="field" id="pg-gender-wrap" hidden>
+                <label for="pg-gender">Gender filter</label>
+                <select id="pg-gender" class="select">
+                  <option value="">All genders (41 styles)</option>
+                  <option value="male">male (41 styles)</option>
+                  <option value="female">female (40 styles)</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn btn-primary" id="pg-run-btn">
+                Run live request
+              </button>
+              <button type="button" class="btn btn-secondary" id="pg-copy-curl-btn">
+                Copy cURL
+              </button>
+            </div>
+
+            <div class="playground-split">
+              <div class="playground-pane">
+                <div class="pane-head">
+                  <span class="pane-title">JSON-RPC Request Payload</span>
+                  <span class="status-pill">POST /api/mcp</span>
+                </div>
+                <pre class="code-block"><code id="pg-request-code"></code></pre>
+              </div>
+
+              <div class="playground-pane">
+                <div class="pane-head">
+                  <span class="pane-title">Live Server Response</span>
+                  <div class="badges">
+                    <span class="status-pill" id="pg-status" aria-live="polite">Ready</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="pg-copy-res-btn">Copy JSON</button>
+                  </div>
+                </div>
+                <pre class="code-block playground-output"><code id="pg-response-code">Click "Run live request" to query https://baldfade.net/api/mcp directly.</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- [04] 41 STYLES EXPLORER -->
+      <section id="styles" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">[04] Verified Style Catalog</p>
+              <h2>Browse all 41 hairstyles returned by <code>list_styles</code></h2>
+              <p class="section-desc">
+                Search by style name or slug, filter by gender or category, and jump straight to the
+                canonical BaldFade style preview page.
+              </p>
+            </div>
+          </div>
+
+          <div class="explorer-toolbar">
+            <div class="search-wrap">
+              <label for="style-search" class="sr-only">Search hairstyles by name or slug</label>
+              <input
+                type="search"
+                id="style-search"
+                class="input"
+                placeholder="Search styles (e.g. burst, skin fade, bald, taper)..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by gender">
+              <button type="button" class="chip" data-gender="all" aria-pressed="true">All (41)</button>
+              <button type="button" class="chip" data-gender="male" aria-pressed="false">Male (41)</button>
+              <button type="button" class="chip" data-gender="female" aria-pressed="false">Female (40)</button>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filter by category">
+              <button type="button" class="chip" data-cat="all" aria-pressed="true">All types</button>
+              <button type="button" class="chip" data-cat="bald-buzz" aria-pressed="false">Bald &amp; Buzz</button>
+              <button type="button" class="chip" data-cat="skin-drop-fade" aria-pressed="false">Skin &amp; Drop</button>
+              <button type="button" class="chip" data-cat="taper-crop" aria-pressed="false">Taper &amp; Crop</button>
+              <button type="button" class="chip" data-cat="classic-specialty" aria-pressed="false">Classic &amp; Specialty</button>
+            </div>
+          </div>
+
+          <p class="styles-count" id="styles-count" aria-live="polite">Loading 41 styles...</p>
+          <div class="styles-grid" id="styles-grid"></div>
+        </div>
+      </section>
+
+      <!-- [05] PROMPTS & BOUNDARIES -->
+      <section id="boundaries" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">[05] Example Prompts &amp; Grounding Facts</p>
+              <h2>Clear capabilities, pricing, and privacy boundaries</h2>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">Example prompts</h3>
+                <span class="badge">AI Assistants</span>
+              </div>
+              <ul class="prompt-list">
+                <li>"What skin fade and drop fade haircuts can I preview on BaldFade?"</li>
+                <li>"Show me BaldFade's bald and buzz cut styles available for women with direct links."</li>
+                <li>"How does BaldFade's Norwood Hairline Self-Check work, and is it a medical diagnosis?"</li>
+                <li>"Compare BaldFade's taper fade options and link me to the best style page."</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">Verified BaldFade facts</h3>
+                <span class="badge badge-ok">Canonical Policy</span>
+              </div>
+              <ul class="policy-list">
+                <li><strong>MCP Server:</strong> Free, stateless, read-only. Never uploads photos or takes payments.</li>
+                <li><strong>Single HD preview on baldfade.net:</strong> $4.99 USD per image, no account required.</li>
+                <li><strong>Credit packs (signed-in):</strong> 3 for $9.99, 5 for $14.99, 10 for $24.99 (from $2.50/image, valid 365 days).</li>
+                <li><strong>Review &amp; refunds:</strong> Photos failing input review are not charged; failed paid generations retry once then auto-submit a refund (processed within 5 business days).</li>
+                <li><strong>Retention &amp; license:</strong> Approved photos and results stay available for 30 days (personal use only); unused uploads clear after 24 hours.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- [06] FAQ -->
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">[06] Frequently Asked Questions</p>
+              <h2>Everything developers &amp; AI agents need to know</h2>
+            </div>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does the BaldFade MCP server require an API key or account?</summary>
+              <p class="faq-answer">
+                No. <code>https://baldfade.net/api/mcp</code> is public, read-only, and stateless. You can
+                connect immediately from Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, ChatGPT, or
+                Claude.ai with zero credentials.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can AI assistants upload my portrait or generate an image over MCP?</summary>
+              <p class="faq-answer">
+                No. By design, the MCP server only accepts tool names and the optional <code>gender</code>
+                argument. Portrait uploads, input safety checks, payments, and HD AI image generation happen
+                exclusively on <a href="https://baldfade.net" target="_blank" rel="noopener">baldfade.net</a>.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why does male return 41 styles while female returns 40?</summary>
+              <p class="faq-answer">
+                <code>bald-fade-ice-pick-sideburns</code> is currently offered for <code>male</code> only,
+                while the other 40 styles (including Completely Bald, Burst Fade, Drop Skin Fade, Taper Fade,
+                and Buzz Cut Fade) support both <code>male</code> and <code>female</code>.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is the Norwood Hairline Self-Check a medical diagnosis?</summary>
+              <p class="faq-answer">
+                No. <code>norwood_info</code> returns <code>"is_diagnosis": false</code>. The self-check at
+                <a href="https://baldfade.net/norwood-test" target="_blank" rel="noopener">baldfade.net/norwood-test</a>
+                runs locally in the browser using geometric rules and segmentation as an illustrative reference only.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How can automated pipelines verify endpoint uptime and schema compliance?</summary>
+              <p class="faq-answer">
+                Run <code>node scripts/verify-mcp.mjs</code> from the
+                <a href="https://github.com/hommerzz/baldfade-mcp" target="_blank" rel="noopener">hommerzz/baldfade-mcp</a>
+                repository. It validates <code>server.json</code> against the official
+                <code>2025-12-11</code> MCP Registry schema rules and executes live JSON-RPC smoke tests.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <p class="footer-title">BaldFade MCP</p>
+            <p>
+              Public listing, schemas, and interactive documentation for the official remote MCP server
+              <code>net.baldfade/baldfade</code>.
+            </p>
+          </div>
+
+          <div>
+            <p class="footer-title">Machine-Readable (GEO)</p>
+            <ul class="footer-links">
+              <li><a href="./llms.txt">llms.txt</a></li>
+              <li><a href="./llms-full.txt">llms-full.txt</a></li>
+              <li><a href="./tools.json">tools.json</a></li>
+              <li><a href="./server.json">server.json</a></li>
+              <li><a href="./.well-known/mcp/server-card.json">server-card.json</a></li>
+              <li><a href="./sitemap.xml">sitemap.xml</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-title">BaldFade Web App</p>
+            <ul class="footer-links">
+              <li><a href="https://baldfade.net/" target="_blank" rel="noopener">Homepage</a></li>
+              <li><a href="https://baldfade.net/mcp" target="_blank" rel="noopener">Official MCP Page</a></li>
+              <li><a href="https://baldfade.net/styles" target="_blank" rel="noopener">All 41 Styles</a></li>
+              <li><a href="https://baldfade.net/norwood-test" target="_blank" rel="noopener">Norwood Self-Check</a></li>
+              <li><a href="https://baldfade.net/pricing" target="_blank" rel="noopener">Pricing</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer-title">Legal &amp; Support</p>
+            <ul class="footer-links">
+              <li><a href="https://baldfade.net/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+              <li><a href="https://baldfade.net/terms" target="_blank" rel="noopener">Terms of Service</a></li>
+              <li><a href="https://baldfade.net/acceptable-use" target="_blank" rel="noopener">Acceptable Use</a></li>
+              <li><a href="https://github.com/hommerzz/baldfade-mcp/blob/main/SECURITY.md" target="_blank" rel="noopener">Security Policy</a></li>
+              <li><a href="mailto:support@baldfade.net">support@baldfade.net</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 BaldFade &middot; MIT Licensed Listing</span>
+          <span>Endpoint: <code>https://baldfade.net/api/mcp</code></span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

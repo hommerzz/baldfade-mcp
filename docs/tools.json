@@ -1,0 +1,482 @@
+{
+  "generatedFrom": "https://baldfade.net/api/mcp",
+  "verifiedAt": "2026-12-10",
+  "serverInfo": {
+    "name": "baldfade",
+    "registryName": "net.baldfade/baldfade",
+    "title": "BaldFade",
+    "version": "1.0.0",
+    "protocolVersion": "2025-03-26",
+    "transport": "streamable-http",
+    "endpoint": "https://baldfade.net/api/mcp",
+    "auth": "none",
+    "readOnly": true
+  },
+  "counts": {
+    "totalStyles": 41,
+    "maleStyles": 41,
+    "femaleStyles": 40
+  },
+  "tools": [
+    {
+      "name": "list_styles",
+      "title": "List BaldFade hairstyles",
+      "description": "List the hairstyles BaldFade can preview on a portrait photo (bald, buzz cut, fades, tapers), with a link to each style page. Read-only, no charge. Generating a preview is done on https://baldfade.net (single image 4.99 USD, or credits); this server does not upload photos or take payments.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "type": "string",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "description": "Only return styles offered for this gender."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "norwood_info",
+      "title": "About the Norwood hairline self-check",
+      "description": "Explain what the BaldFade Norwood Hairline Self-Check does and its limits, with a link to the browser tool. Read-only, no charge. It is an illustrative estimate, not a diagnosis.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ],
+  "norwoodInfo": {
+    "summary": "The BaldFade Norwood Hairline Self-Check is a photo-based hairline estimate that runs in the browser. It uses geometric rules, not a validated medical assessment or a comparison with a measured adult population.",
+    "how_it_works": [
+      "Face landmarks anchor the brow line and chin.",
+      "Image segmentation separates estimated hair pixels from skin.",
+      "Geometric rules produce an illustrative Norwood label.",
+      "The selected image is analyzed locally; models download from third-party hosts."
+    ],
+    "limits": "Lighting, hairstyle, framing and segmentation errors can change the estimate. A front photo may not show the crown. Do not use the result as a diagnosis, a measure of progression or a treatment recommendation.",
+    "is_diagnosis": false,
+    "url": "https://baldfade.net/norwood-test"
+  },
+  "styles": [
+    {
+      "slug": "bald",
+      "name": "Completely Bald",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/bald",
+      "category": "bald-buzz"
+    },
+    {
+      "slug": "burst-fade",
+      "name": "Burst Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/burst-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "smooth-drop-fade",
+      "name": "Smooth Drop Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/smooth-drop-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "bleached-mid-skin-fade",
+      "name": "Bleached Mid-Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/bleached-mid-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "wedged-drop-fade",
+      "name": "Wedged Drop Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/wedged-drop-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "drop-fade-curly-beard",
+      "name": "Drop Fade with Curly Beard",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/drop-fade-curly-beard",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "drop-skin-fade",
+      "name": "Drop Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/drop-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "high-skin-fade-texture",
+      "name": "High Skin Fade to Texture",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/high-skin-fade-texture",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "textured-skin-fade",
+      "name": "Textured Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/textured-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "low-skin-fade",
+      "name": "Low Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/low-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "low-skin-fade-pronounced-back",
+      "name": "Low Skin Fade for Pronounced Back",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/low-skin-fade-pronounced-back",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "skin-fade-natural-part",
+      "name": "Skin Fade with Natural Part",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/skin-fade-natural-part",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "mid-skin-drop-fade-hard-part",
+      "name": "Mid-Skin Drop Fade with Hard Part",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/mid-skin-drop-fade-hard-part",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "contemporary-drop-fade-skin",
+      "name": "Contemporary Drop Fade to Skin",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/contemporary-drop-fade-skin",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "high-taper",
+      "name": "High Taper",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/high-taper",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "high-taper-braids",
+      "name": "High Taper with Braids",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/high-taper-braids",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "barely-there-fade",
+      "name": "Barely There Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/barely-there-fade",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "combover-taper-fade",
+      "name": "Combover Taper Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/combover-taper-fade",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "french-crop-high-skin-fade",
+      "name": "French Crop High Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/french-crop-high-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "crop-long-fringe-natural-texture",
+      "name": "Crop With Long Fringe and Natural Texture",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/crop-long-fringe-natural-texture",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "top-curls-smooth-sides",
+      "name": "Top Curls and Smooth Sides",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/top-curls-smooth-sides",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "curly-fade",
+      "name": "Curly Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/curly-fade",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "gentleman-buzz-fade",
+      "name": "Gentleman's Buzz with Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/gentleman-buzz-fade",
+      "category": "bald-buzz"
+    },
+    {
+      "slug": "mid-skin-fade-side-part",
+      "name": "Mid-Skin Fade with Side Part",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/mid-skin-fade-side-part",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "gentleman-cut-high-skin-fade",
+      "name": "Gentleman's Cut with High Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/gentleman-cut-high-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "fade-to-flat-top",
+      "name": "Fade to Flat Top",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/fade-to-flat-top",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "pompadour-fade",
+      "name": "Pompadour Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/pompadour-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "swept-top-skin-fade",
+      "name": "Swept Top with Skin Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/swept-top-skin-fade",
+      "category": "skin-drop-fade"
+    },
+    {
+      "slug": "soft-pompadour-fade",
+      "name": "Soft Pompadour Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/soft-pompadour-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "high-bald-fade-carved-part",
+      "name": "High Bald Fade with Carved Part",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/high-bald-fade-carved-part",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "faded-undercut",
+      "name": "Faded Undercut",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/faded-undercut",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "bald-fade-ice-pick-sideburns",
+      "name": "Bald Fade with Ice Pick Sideburns",
+      "genders": [
+        "male"
+      ],
+      "page_url": "https://baldfade.net/styles/bald-fade-ice-pick-sideburns",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "mohawk-fade",
+      "name": "Mohawk Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/mohawk-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "mullet-fade",
+      "name": "Mullet Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/mullet-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "buzz-cut-fade",
+      "name": "Buzz Cut Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/buzz-cut-fade",
+      "category": "bald-buzz"
+    },
+    {
+      "slug": "taper-fade",
+      "name": "Taper Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/taper-fade",
+      "category": "taper-crop"
+    },
+    {
+      "slug": "mid-fade",
+      "name": "Mid Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/mid-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "high-fade",
+      "name": "High Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/high-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "low-fade",
+      "name": "Low Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/low-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "caesar-fade",
+      "name": "Caesar Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/caesar-fade",
+      "category": "classic-specialty"
+    },
+    {
+      "slug": "edgar-cut-fade",
+      "name": "Edgar Cut Fade",
+      "genders": [
+        "male",
+        "female"
+      ],
+      "page_url": "https://baldfade.net/styles/edgar-cut-fade",
+      "category": "classic-specialty"
+    }
+  ]
+}

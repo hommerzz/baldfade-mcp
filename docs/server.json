@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.baldfade/baldfade",
+  "description": "List 41 bald, buzz cut & fade styles and Norwood self-check info on BaldFade. Read-only, no auth.",
+  "title": "BaldFade",
+  "version": "1.0.0",
+  "websiteUrl": "https://baldfade.net/mcp",
+  "repository": {
+    "url": "https://github.com/hommerzz/baldfade-mcp",
+    "source": "github",
+    "id": "1438109628"
+  },
+  "icons": [
+    {
+      "src": "https://baldfade.net/logo-mark.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://baldfade.net/api/mcp"
+    }
+  ]
+}

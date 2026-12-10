@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "baldfade": {
+      "type": "http",
+      "url": "https://baldfade.net/api/mcp"
+    }
+  }
+}
