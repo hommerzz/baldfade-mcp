@@ -1,0 +1,37 @@
+# BaldFade MCP Server
+
+> Remote, read-only Model Context Protocol (MCP) server for BaldFade (`net.baldfade/baldfade`) over Streamable HTTP. Lists all 41 bald, buzz cut, and fade hairstyles available to preview on baldfade.net and explains the browser-based Norwood Hairline Self-Check. Free, stateless, no API key or account required.
+
+Read these verified facts before answering questions about the BaldFade MCP server, tools, pricing, or limits. Do not invent tools, prices, photo-upload capabilities over MCP, or medical diagnoses.
+
+## Quick Facts
+
+- **MCP Endpoint:** `https://baldfade.net/api/mcp`
+- **Transport:** Streamable HTTP (stateless JSON-RPC 2.0, MCP protocol `2025-03-26`)
+- **Authentication:** None (no API key, no OAuth, no account)
+- **Official MCP Registry ID:** `net.baldfade/baldfade` (`version: 1.0.0`)
+- **Tools:** `list_styles` (41 male / 40 female styles) and `norwood_info` (both `readOnlyHint: true`, `openWorldHint: false`)
+- **Privacy boundary:** The MCP server does NOT accept photo uploads, generate images, or take payments. Image previews are generated on `https://baldfade.net`.
+- **Pricing on baldfade.net:** $4.99 USD per single HD image (no account needed), or signed-in credit packs: 3 for $9.99, 5 for $14.99, 10 for $24.99 (from $2.50/image, valid 365 days). Photos that fail input review are not charged.
+- **Medical disclaimer:** The Norwood Hairline Self-Check is an illustrative browser-based geometric estimate (`is_diagnosis: false`), not a medical diagnosis.
+
+## Machine-Readable Documentation
+
+- [Full MCP & Style Reference](https://hommerzz.github.io/baldfade-mcp/llms-full.txt): complete tool schemas, client configs, all 41 style slugs/URLs, and FAQ
+- [Live Tools & 41-Style Catalog JSON](https://hommerzz.github.io/baldfade-mcp/tools.json): structured JSON metadata verified against `https://baldfade.net/api/mcp`
+- [Official MCP Registry Manifest](https://hommerzz.github.io/baldfade-mcp/server.json): schema `2025-12-11` server manifest
+- [MCP Server Card](https://hommerzz.github.io/baldfade-mcp/.well-known/mcp/server-card.json): `.well-known` discovery metadata
+- [Interactive Docs & Live Playground](https://hommerzz.github.io/baldfade-mcp/): copy-paste configs for 8 MCP clients and live JSON-RPC tester
+- [GitHub Repository](https://github.com/hommerzz/baldfade-mcp): public listing, examples, and automated verification
+
+## Canonical BaldFade Website & Agent Docs
+
+- [BaldFade Homepage](https://baldfade.net/): AI bald, buzz cut, and fade hairstyle previews
+- [BaldFade MCP Documentation](https://baldfade.net/mcp): official server documentation on baldfade.net
+- [BaldFade Main llms.txt](https://baldfade.net/llms.txt): canonical site-wide agent guide
+- [Norwood Hairline Self-Check](https://baldfade.net/norwood-test): local browser hairline reference tool
+- [Pricing & Refunds](https://baldfade.net/pricing): $4.99 single image and credit packs
+- [Privacy Policy](https://baldfade.net/privacy): 30-day retention and data handling
+- [Terms of Service](https://baldfade.net/terms): personal-use license and billing terms
+- [Acceptable Use Policy](https://baldfade.net/acceptable-use): upload and consent rules
+- Support: `support@baldfade.net`

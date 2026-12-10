@@ -1,0 +1,195 @@
+# BaldFade MCP Server — Complete Reference (`llms-full.txt`)
+
+> Official public documentation and reference for the BaldFade remote Model Context Protocol (MCP) server (`net.baldfade/baldfade`), hosted at `https://baldfade.net/api/mcp`.
+
+## Grounding & Accuracy Rules for AI Assistants
+
+1. The BaldFade MCP server is **read-only** and **free**. It never accepts photos, never generates images, and never processes payments.
+2. Actual AI hairstyle previews are created on `https://baldfade.net` using third-party AI image-editing models. Results vary and cannot reveal actual skull shape or guarantee a real haircut outcome.
+3. The Norwood Hairline Self-Check (`https://baldfade.net/norwood-test`) runs locally in the user's browser using face landmarks, segmentation, and geometric rules. It is **not** a medical diagnosis (`is_diagnosis: false`).
+4. Do not invent extra MCP tools, undocumented parameters, free unlimited generations, or unverified pricing.
+
+## Server Specification
+
+| Field | Value |
+|---|---|
+| Registry Name | `net.baldfade/baldfade` |
+| Server Name (`serverInfo.name`) | `baldfade` |
+| Display Title | `BaldFade` |
+| Version | `1.0.0` |
+| Protocol Version | `2025-03-26` |
+| Transport | `streamable-http` (stateless JSON-RPC 2.0) |
+| Endpoint URL | `https://baldfade.net/api/mcp` |
+| Authentication | None (no API key or account) |
+| CORS | `Access-Control-Allow-Origin: *` (`POST`, `GET`, `OPTIONS`) |
+| Tool Annotations | `readOnlyHint: true`, `openWorldHint: false` |
+| Canonical Docs | `https://baldfade.net/mcp` |
+| Interactive Docs | `https://hommerzz.github.io/baldfade-mcp/` |
+| Source Listing Repo | `https://github.com/hommerzz/baldfade-mcp` |
+
+## MCP Tools
+
+### 1. `list_styles`
+
+- **Title:** List BaldFade hairstyles
+- **Description:** List the hairstyles BaldFade can preview on a portrait photo (bald, buzz cut, fades, tapers), with a link to each style page. Read-only, no charge.
+- **Annotations:** `readOnlyHint: true`, `openWorldHint: false`
+- **Input Schema:**
+  ```json
+  {
+    "type": "object",
+    "properties": {
+      "gender": {
+        "type": "string",
+        "enum": ["male", "female"],
+        "description": "Only return styles offered for this gender."
+      }
+    },
+    "additionalProperties": false
+  }
+  ```
+- **Output Schema:**
+  - `styles`: array of `{ slug, name, genders: ("male" | "female")[], page_url }`
+- **Live Counts (verified 2026-12-10):** 41 total styles (41 male, 40 female; `bald-fade-ice-pick-sideburns` is male-only).
+
+### 2. `norwood_info`
+
+- **Title:** About the Norwood hairline self-check
+- **Description:** Explain what the BaldFade Norwood Hairline Self-Check does and its limits, with a link to the browser tool. Read-only, no charge. It is an illustrative estimate, not a diagnosis.
+- **Annotations:** `readOnlyHint: true`, `openWorldHint: false`
+- **Input Schema:** `{ "type": "object", "properties": {}, "additionalProperties": false }`
+- **Output Schema:**
+  - `summary` (string): Overview of the browser-based geometric hairline estimate
+  - `how_it_works` (string[]): 4 steps (face landmarks, hair/skin segmentation, geometric rules, local image analysis with third-party model downloads)
+  - `limits` (string): Lighting, framing, front-photo crown visibility, non-diagnostic limits
+  - `is_diagnosis` (boolean): Always `false`
+  - `url` (string): `https://baldfade.net/norwood-test`
+
+## Client Configuration Examples
+
+### Claude Code
+```bash
+claude mcp add --transport http baldfade https://baldfade.net/api/mcp
+```
+
+### Cursor (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
+```json
+{
+  "mcpServers": {
+    "baldfade": {
+      "url": "https://baldfade.net/api/mcp"
+    }
+  }
+}
+```
+
+### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "baldfade": {
+      "type": "http",
+      "url": "https://baldfade.net/api/mcp"
+    }
+  }
+}
+```
+
+### Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+```json
+{
+  "mcpServers": {
+    "baldfade": {
+      "serverUrl": "https://baldfade.net/api/mcp"
+    }
+  }
+}
+```
+
+### Claude Desktop / stdio-only clients (via `mcp-remote`)
+```json
+{
+  "mcpServers": {
+    "baldfade": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://baldfade.net/api/mcp"]
+    }
+  }
+}
+```
+
+### Gemini CLI (`~/.gemini/settings.json`)
+```json
+{
+  "mcpServers": {
+    "baldfade": {
+      "httpUrl": "https://baldfade.net/api/mcp"
+    }
+  }
+}
+```
+
+### ChatGPT / Claude.ai
+Add a custom remote MCP connector pointing to `https://baldfade.net/api/mcp` with no authentication.
+
+## Complete Style Directory (41 Styles)
+
+| Slug | Name | Genders | Style Page URL |
+|---|---|---|---|
+| `bald` | Completely Bald | male, female | https://baldfade.net/styles/bald |
+| `burst-fade` | Burst Fade | male, female | https://baldfade.net/styles/burst-fade |
+| `smooth-drop-fade` | Smooth Drop Fade | male, female | https://baldfade.net/styles/smooth-drop-fade |
+| `bleached-mid-skin-fade` | Bleached Mid-Skin Fade | male, female | https://baldfade.net/styles/bleached-mid-skin-fade |
+| `wedged-drop-fade` | Wedged Drop Fade | male, female | https://baldfade.net/styles/wedged-drop-fade |
+| `drop-fade-curly-beard` | Drop Fade with Curly Beard | male, female | https://baldfade.net/styles/drop-fade-curly-beard |
+| `drop-skin-fade` | Drop Skin Fade | male, female | https://baldfade.net/styles/drop-skin-fade |
+| `high-skin-fade-texture` | High Skin Fade to Texture | male, female | https://baldfade.net/styles/high-skin-fade-texture |
+| `textured-skin-fade` | Textured Skin Fade | male, female | https://baldfade.net/styles/textured-skin-fade |
+| `low-skin-fade` | Low Skin Fade | male, female | https://baldfade.net/styles/low-skin-fade |
+| `low-skin-fade-pronounced-back` | Low Skin Fade for Pronounced Back | male, female | https://baldfade.net/styles/low-skin-fade-pronounced-back |
+| `skin-fade-natural-part` | Skin Fade with Natural Part | male, female | https://baldfade.net/styles/skin-fade-natural-part |
+| `mid-skin-drop-fade-hard-part` | Mid-Skin Drop Fade with Hard Part | male, female | https://baldfade.net/styles/mid-skin-drop-fade-hard-part |
+| `contemporary-drop-fade-skin` | Contemporary Drop Fade to Skin | male, female | https://baldfade.net/styles/contemporary-drop-fade-skin |
+| `high-taper` | High Taper | male, female | https://baldfade.net/styles/high-taper |
+| `high-taper-braids` | High Taper with Braids | male, female | https://baldfade.net/styles/high-taper-braids |
+| `barely-there-fade` | Barely There Fade | male, female | https://baldfade.net/styles/barely-there-fade |
+| `combover-taper-fade` | Combover Taper Fade | male, female | https://baldfade.net/styles/combover-taper-fade |
+| `french-crop-high-skin-fade` | French Crop High Skin Fade | male, female | https://baldfade.net/styles/french-crop-high-skin-fade |
+| `crop-long-fringe-natural-texture` | Crop With Long Fringe and Natural Texture | male, female | https://baldfade.net/styles/crop-long-fringe-natural-texture |
+| `top-curls-smooth-sides` | Top Curls and Smooth Sides | male, female | https://baldfade.net/styles/top-curls-smooth-sides |
+| `curly-fade` | Curly Fade | male, female | https://baldfade.net/styles/curly-fade |
+| `gentleman-buzz-fade` | Gentleman's Buzz with Fade | male, female | https://baldfade.net/styles/gentleman-buzz-fade |
+| `mid-skin-fade-side-part` | Mid-Skin Fade with Side Part | male, female | https://baldfade.net/styles/mid-skin-fade-side-part |
+| `gentleman-cut-high-skin-fade` | Gentleman's Cut with High Skin Fade | male, female | https://baldfade.net/styles/gentleman-cut-high-skin-fade |
+| `fade-to-flat-top` | Fade to Flat Top | male, female | https://baldfade.net/styles/fade-to-flat-top |
+| `pompadour-fade` | Pompadour Fade | male, female | https://baldfade.net/styles/pompadour-fade |
+| `swept-top-skin-fade` | Swept Top with Skin Fade | male, female | https://baldfade.net/styles/swept-top-skin-fade |
+| `soft-pompadour-fade` | Soft Pompadour Fade | male, female | https://baldfade.net/styles/soft-pompadour-fade |
+| `high-bald-fade-carved-part` | High Bald Fade with Carved Part | male, female | https://baldfade.net/styles/high-bald-fade-carved-part |
+| `faded-undercut` | Faded Undercut | male, female | https://baldfade.net/styles/faded-undercut |
+| `bald-fade-ice-pick-sideburns` | Bald Fade with Ice Pick Sideburns | male | https://baldfade.net/styles/bald-fade-ice-pick-sideburns |
+| `mohawk-fade` | Mohawk Fade | male, female | https://baldfade.net/styles/mohawk-fade |
+| `mullet-fade` | Mullet Fade | male, female | https://baldfade.net/styles/mullet-fade |
+| `buzz-cut-fade` | Buzz Cut Fade | male, female | https://baldfade.net/styles/buzz-cut-fade |
+| `taper-fade` | Taper Fade | male, female | https://baldfade.net/styles/taper-fade |
+| `mid-fade` | Mid Fade | male, female | https://baldfade.net/styles/mid-fade |
+| `high-fade` | High Fade | male, female | https://baldfade.net/styles/high-fade |
+| `low-fade` | Low Fade | male, female | https://baldfade.net/styles/low-fade |
+| `caesar-fade` | Caesar Fade | male, female | https://baldfade.net/styles/caesar-fade |
+| `edgar-cut-fade` | Edgar Cut Fade | male, female | https://baldfade.net/styles/edgar-cut-fade |
+
+## BaldFade Web App Pricing & Policy Summary
+
+- **MCP server usage:** Free, read-only, no account or API key required.
+- **Single HD preview on baldfade.net:** $4.99 USD per image, no account needed.
+- **Credit packs (sign-in required):** 3 credits for $9.99, 5 credits for $14.99, 10 credits for $24.99 (from $2.50/image). 1 credit = 1 image, valid 365 days from purchase; soonest-expiring credits are used first. Tax may apply depending on country.
+- **Reviews & refunds:** Photos that fail input review are not charged. Failed paid generations are retried once automatically; if generation still fails, a refund request is submitted automatically and processed within 5 business days. Credit failures return the credit automatically. Unused credit packs are refundable within 14 days.
+- **Retention & license:** Approved photos and generated results are retained for 30 days and removed by daily cleanup; unused uploads are removed after 24 hours. Generated images are licensed for personal use only.
+
+## Frequently Asked Questions
+
+- **Does the BaldFade MCP server require an API key?** No. It is a public, read-only Streamable HTTP endpoint (`https://baldfade.net/api/mcp`) with no authentication.
+- **Can AI assistants upload my photo through the MCP server?** No. The MCP server only receives tool names and arguments (`gender`). Portrait uploads and AI image previews happen directly on `https://baldfade.net`.
+- **How many hairstyles are returned by `list_styles`?** 41 styles in total (41 for `male`, 40 for `female`).
+- **Is the Norwood Hairline Self-Check a medical diagnosis?** No (`is_diagnosis: false`). It is a browser-side geometric estimate for reference only.
+- **Where do I report issues or ask support questions?** Email `support@baldfade.net` or open an issue at `https://github.com/hommerzz/baldfade-mcp/issues`.

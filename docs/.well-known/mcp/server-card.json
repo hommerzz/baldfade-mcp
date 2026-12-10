@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "serverInfo": {
+    "name": "net.baldfade/baldfade",
+    "title": "BaldFade",
+    "version": "1.0.0",
+    "description": "List 41 bald, buzz cut & fade styles and Norwood self-check info on BaldFade. Read-only, no auth."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://baldfade.net/api/mcp",
+    "protocolVersion": "2025-03-26",
+    "stateless": true,
+    "authentication": "none"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_styles",
+      "title": "List BaldFade hairstyles",
+      "readOnly": true,
+      "openWorld": false
+    },
+    {
+      "name": "norwood_info",
+      "title": "About the Norwood hairline self-check",
+      "readOnly": true,
+      "openWorld": false
+    }
+  ],
+  "links": {
+    "website": "https://baldfade.net",
+    "mcpDocs": "https://baldfade.net/mcp",
+    "interactiveDocs": "https://hommerzz.github.io/baldfade-mcp/",
+    "repository": "https://github.com/hommerzz/baldfade-mcp",
+    "llmsTxt": "https://hommerzz.github.io/baldfade-mcp/llms.txt",
+    "toolsCatalog": "https://hommerzz.github.io/baldfade-mcp/tools.json",
+    "privacy": "https://baldfade.net/privacy",
+    "terms": "https://baldfade.net/terms",
+    "acceptableUse": "https://baldfade.net/acceptable-use"
+  }
+}
