@@ -103,7 +103,7 @@ async function main() {
 
   const listRes = await rpc("tools/list");
   const toolNames = (listRes.result?.tools || []).map((t) => t.name).sort();
-  assert.deepEqual(toolNames, ["list_styles", "norwood_info"]);
+  assert.deepEqual(toolNames, ["get_pricing", "list_styles", "norwood_info"]);
 
   const stylesAll = await rpc("tools/call", { name: "list_styles", arguments: {} });
   const liveStyles = stylesAll.result?.structuredContent?.styles || [];
@@ -115,6 +115,10 @@ async function main() {
   const norwood = await rpc("tools/call", { name: "norwood_info", arguments: {} });
   assert.equal(norwood.result?.structuredContent?.is_diagnosis, false);
   assert.equal(norwood.result?.structuredContent?.url, "https://baldfade.net/norwood-test");
+
+  const pricing = await rpc("tools/call", { name: "get_pricing", arguments: {} });
+  assert.equal(pricing.result?.structuredContent?.single_image_usd, 4.99);
+  assert.equal(pricing.result?.structuredContent?.url, "https://baldfade.net/pricing");
 
   console.log(`ALL CHECKS PASSED (${liveStyles.length} live styles verified, JSON-LD valid, server.json valid).`);
 }

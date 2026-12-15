@@ -1,6 +1,6 @@
 {
   "generatedFrom": "https://baldfade.net/api/mcp",
-  "verifiedAt": "2026-12-10",
+  "verifiedAt": "2026-12-15",
   "serverInfo": {
     "name": "baldfade",
     "registryName": "net.baldfade/baldfade",
@@ -45,6 +45,20 @@
       "name": "norwood_info",
       "title": "About the Norwood hairline self-check",
       "description": "Explain what the BaldFade Norwood Hairline Self-Check does and its limits, with a link to the browser tool. Read-only, no charge. It is an illustrative estimate, not a diagnosis.",
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_pricing",
+      "title": "Get BaldFade pricing, free preview & refund terms",
+      "description": "Return current verified BaldFade single-image pricing ($4.99), credit packs ($9.99/$14.99/$24.99), free watermarked preview availability, refund rules, and 30-day retention policy. Read-only, no charge.",
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": false

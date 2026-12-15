@@ -3,7 +3,7 @@
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-net.baldfade%2Fbaldfade-0047ff)](https://registry.modelcontextprotocol.io/v0.1/servers?search=baldfade)
 [![Transport](https://img.shields.io/badge/Transport-Streamable%20HTTP-111111)](https://baldfade.net/api/mcp)
 [![Auth](https://img.shields.io/badge/Auth-None%20(No%20API%20Key)-15803d)](https://baldfade.net/mcp)
-[![Tools](https://img.shields.io/badge/Tools-2%20Read--Only-0f172a)](#tools)
+[![Tools](https://img.shields.io/badge/Tools-3%20Read--Only-0f172a)](#tools)
 [![Interactive Docs](https://img.shields.io/badge/Docs%20%26%20Playground-Live-0047ff)](https://hommerzz.github.io/baldfade-mcp/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-334155)](./LICENSE)
 
@@ -37,7 +37,7 @@ Remote, stateless, read-only [Model Context Protocol (MCP)](https://modelcontext
 | **Transport** | Streamable HTTP (stateless JSON-RPC 2.0, MCP `2025-03-26`) |
 | **Authentication** | None — no API key, no OAuth, no account needed |
 | **Official MCP Registry ID** | `net.baldfade/baldfade` (`version: 1.0.0`) |
-| **Tools** | `list_styles`, `norwood_info` (`readOnlyHint: true`, `openWorldHint: false`) |
+| **Tools** | `list_styles`, `norwood_info`, `get_pricing` (`readOnlyHint: true`, `openWorldHint: false`) |
 | **Style Coverage** | 41 total styles (41 `male`, 40 `female`) |
 | **Photo Uploads via MCP** | None — previews are generated on [baldfade.net](https://baldfade.net) |
 | **CORS** | `Access-Control-Allow-Origin: *` (`POST`, `GET`, `OPTIONS`) |
@@ -130,12 +130,13 @@ Add a custom remote MCP connector pointing to `https://baldfade.net/api/mcp` wit
 
 ## Tools & Schemas
 
-Both tools are free, read-only, stateless, and declare `readOnlyHint: true` and `openWorldHint: false`.
+All three tools are free, read-only, stateless, and declare `readOnlyHint: true` and `openWorldHint: false`.
 
 | Tool | Purpose | Input Arguments | Output Fields |
 |---|---|---|---|
 | `list_styles` | Lists all hairstyles BaldFade can preview (bald, buzz cut, fades, tapers, crops, specialty), optionally filtered by gender, with canonical links to each style page. | `gender?: "male" \| "female"` | `styles[]`: `{ slug, name, genders[], page_url }` |
 | `norwood_info` | Explains how the browser-based BaldFade Norwood Hairline Self-Check works and its non-diagnostic limits, with a link to the tool. | `{}` (none) | `{ summary, how_it_works[], limits, is_diagnosis, url }` |
+| `get_pricing` | Returns current verified single-image and credit-pack pricing, free watermarked preview availability, refund rules and 30-day retention policy. | `{}` (none) | `{ currency, single_image_usd, credit_packs[], free_preview, refund_policy, retention, url }` |
 
 <details>
 <summary><strong>Sample JSON response — <code>list_styles</code></strong></summary>

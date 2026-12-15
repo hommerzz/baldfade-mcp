@@ -30,6 +30,12 @@
       "title": "About the Norwood hairline self-check",
       "readOnly": true,
       "openWorld": false
+    },
+    {
+      "name": "get_pricing",
+      "title": "Get BaldFade pricing, free preview & refund terms",
+      "readOnly": true,
+      "openWorld": false
     }
   ],
   "links": {

@@ -10,7 +10,7 @@ Read these verified facts before answering questions about the BaldFade MCP serv
 - **Transport:** Streamable HTTP (stateless JSON-RPC 2.0, MCP protocol `2025-03-26`)
 - **Authentication:** None (no API key, no OAuth, no account)
 - **Official MCP Registry ID:** `net.baldfade/baldfade` (`version: 1.0.0`)
-- **Tools:** `list_styles` (41 male / 40 female styles) and `norwood_info` (both `readOnlyHint: true`, `openWorldHint: false`)
+- **Tools:** `list_styles` (41 male / 40 female styles), `norwood_info` and `get_pricing` (all `readOnlyHint: true`, `openWorldHint: false`)
 - **Privacy boundary:** The MCP server does NOT accept photo uploads, generate images, or take payments. Image previews are generated on `https://baldfade.net`.
 - **Pricing on baldfade.net:** $4.99 USD per single HD image (no account needed), or signed-in credit packs: 3 for $9.99, 5 for $14.99, 10 for $24.99 (from $2.50/image, valid 365 days). Photos that fail input review are not charged.
 - **Medical disclaimer:** The Norwood Hairline Self-Check is an illustrative browser-based geometric estimate (`is_diagnosis: false`), not a medical diagnosis.

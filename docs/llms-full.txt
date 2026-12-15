@@ -65,6 +65,14 @@
   - `is_diagnosis` (boolean): Always `false`
   - `url` (string): `https://baldfade.net/norwood-test`
 
+### 3. `get_pricing`
+
+- **Title:** Get BaldFade pricing, free preview & refund terms
+- **Description:** Return current verified BaldFade single-image pricing ($4.99), credit packs ($9.99/$14.99/$24.99), free watermarked preview availability, refund rules, and 30-day retention policy. Read-only, no charge.
+- **Annotations:** `readOnlyHint: true`, `openWorldHint: false`
+- **Input Schema:** `{ "type": "object", "properties": {}, "additionalProperties": false }`
+- **Output Schema:** `currency`, `single_image_usd`, `account_required_for_single_image`, `free_preview`, `credit_packs[]` (`credits`, `price_usd`, `per_image_usd`), `credit_validity_days`, `refund_policy`, `retention`, `license`, `url` (`https://baldfade.net/pricing`)
+
 ## Client Configuration Examples
 
 ### Claude Code
