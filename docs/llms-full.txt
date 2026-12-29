@@ -52,7 +52,22 @@
   - `styles`: array of `{ slug, name, genders: ("male" | "female")[], page_url }`
 - **Live Counts (verified 2026-12-10):** 41 total styles (41 male, 40 female; `bald-fade-ice-pick-sideburns` is male-only).
 
-### 2. `norwood_info`
+### 2. `get_style_detail`
+
+- **Description:** Look up a hairstyle by slug, with availability, comparison and FAQs where available.
+- **Annotations:** `readOnlyHint: true`, `openWorldHint: false`
+- **Input Schema:** `slug` (string, required, 1-100 characters), for example `taper-fade`; use a slug returned by `list_styles`
+- **Output:** `slug`, `name`, `genders[]`, `page_url`, `summary`, `comparison` (`caption`, `columns[]`, `rows[][]`), `faqs[]` (`question`, `answer`), `preview_disclaimer`
+- **Unknown slug:** returns `isError: true` with `suggestions[]` (slugs to try)
+
+### 3. `search_guides`
+
+- **Description:** Search English haircut guides by title, summary or tags. Returns up to ten matches.
+- **Annotations:** `readOnlyHint: true`, `openWorldHint: false`
+- **Input Schema:** `query` (string), `tag` (string), `limit` (integer, minimum 1); all optional
+- **Output:** `guides[]` (`slug`, `title`, `summary`, `tags[]`, `url`, `updated_at`); empty array when nothing matches
+
+### 4. `norwood_info`
 
 - **Title:** About the Norwood hairline self-check
 - **Description:** Explain what the BaldFade Norwood Hairline Self-Check does and its limits, with a link to the browser tool. Read-only, no charge. It is an illustrative estimate, not a diagnosis.
@@ -65,7 +80,7 @@
   - `is_diagnosis` (boolean): Always `false`
   - `url` (string): `https://baldfade.net/norwood-test`
 
-### 3. `get_pricing`
+### 5. `get_pricing`
 
 - **Title:** Get BaldFade pricing, free preview & refund terms
 - **Description:** Return current verified BaldFade single-image pricing ($4.99), credit packs ($9.99/$14.99/$24.99), free watermarked preview availability, refund rules, and 30-day retention policy. Read-only, no charge.
@@ -197,7 +212,7 @@ Add a custom remote MCP connector pointing to `https://baldfade.net/api/mcp` wit
 ## Frequently Asked Questions
 
 - **Does the BaldFade MCP server require an API key?** No. It is a public, read-only Streamable HTTP endpoint (`https://baldfade.net/api/mcp`) with no authentication.
-- **Can AI assistants upload my photo through the MCP server?** No. The MCP server only receives tool names and arguments (`gender`). Portrait uploads and AI image previews happen directly on `https://baldfade.net`.
+- **Can AI assistants upload my photo through the MCP server?** No. The MCP server only receives tool names and text arguments (`gender`, `slug`, `query`, `tag`, `limit`). Portrait uploads and AI image previews happen directly on `https://baldfade.net`.
 - **How many hairstyles are returned by `list_styles`?** 41 styles in total (41 for `male`, 40 for `female`).
 - **Is the Norwood Hairline Self-Check a medical diagnosis?** No (`is_diagnosis: false`). It is a browser-side geometric estimate for reference only.
 - **Where do I report issues or ask support questions?** Email `support@baldfade.net` or open an issue at `https://github.com/hommerzz/baldfade-mcp/issues`.

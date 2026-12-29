@@ -221,6 +221,19 @@ function buildRpcPayload() {
       params: { name: "norwood_info", arguments: {} },
     };
   }
+  const exampleArgs = {
+    get_style_detail: { slug: "taper-fade" },
+    search_guides: { query: "fade", limit: 3 },
+    get_pricing: {},
+  };
+  if (Object.hasOwn(exampleArgs, mode)) {
+    return {
+      jsonrpc: "2.0",
+      id: 4,
+      method: "tools/call",
+      params: { name: mode, arguments: exampleArgs[mode] },
+    };
+  }
   return {
     jsonrpc: "2.0",
     id: 1,

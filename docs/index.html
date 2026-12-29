@@ -55,7 +55,7 @@
             "@id": "https://hommerzz.github.io/baldfade-mcp/#api",
             "name": "BaldFade MCP Server",
             "alternateName": "net.baldfade/baldfade",
-            "description": "Remote, read-only Model Context Protocol (MCP) server over Streamable HTTP exposing list_styles (41 bald, buzz cut, and fade styles), norwood_info and get_pricing for BaldFade.",
+            "description": "Remote, read-only Model Context Protocol (MCP) server over Streamable HTTP exposing list_styles (41 bald, buzz cut, and fade styles), get_style_detail, search_guides, norwood_info and get_pricing for BaldFade.",
             "url": "https://baldfade.net/api/mcp",
             "documentation": "https://baldfade.net/mcp",
             "termsOfService": "https://baldfade.net/terms",
@@ -134,7 +134,7 @@
                 "name": "What tools does the BaldFade MCP server expose?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "It exposes three read-only tools: list_styles (returns up to 41 bald, buzz cut, fade, and taper hairstyles with optional male/female gender filtering and direct style URLs) norwood_info (explains how the browser-based Norwood Hairline Self-Check works and its non-diagnostic limits), and get_pricing (current pricing, free preview, refund and retention terms)."
+                  "text": "It exposes five read-only tools: list_styles (returns up to 41 bald, buzz cut, fade, and taper hairstyles with optional male/female gender filtering and direct style URLs), get_style_detail (one style by slug, with availability, comparison and FAQs where available), search_guides (English haircut guides by title, summary or tags, up to ten matches), norwood_info (explains how the browser-based Norwood Hairline Self-Check works and its non-diagnostic limits), and get_pricing (current pricing, free preview, refund and retention terms)."
                 }
               },
               {
@@ -344,9 +344,9 @@
           <div class="section-header">
             <div>
               <p class="section-kicker">[02] Tool Contracts</p>
-              <h2>Two verified, read-only MCP tools</h2>
+              <h2>Five verified, read-only MCP tools</h2>
               <p class="section-desc">
-                Both tools return structured JSON (`structuredContent`) alongside text output and
+                All five tools return structured JSON (`structuredContent`) alongside text output and
                 explicitly declare <code>readOnlyHint: true</code> and <code>openWorldHint: false</code>.
               </p>
             </div>
@@ -422,6 +422,93 @@
                 </tbody>
               </table>
             </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">get_style_detail</h3>
+                <div class="badges">
+                  <span class="badge badge-ok">readOnlyHint: true</span>
+                  <span class="badge">openWorldHint: false</span>
+                </div>
+              </div>
+              <p>
+                Looks up one hairstyle by slug, with availability, a comparison table and FAQs where available.
+              </p>
+              <table class="meta-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Input</th>
+                    <td><code>slug: string</code> (required), e.g. <code>taper-fade</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Output</th>
+                    <td><code>{ slug, name, genders, page_url, summary, comparison, faqs, preview_disclaimer }</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Unknown slug</th>
+                    <td>Returns <code>isError: true</code> with suggested slugs.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">search_guides</h3>
+                <div class="badges">
+                  <span class="badge badge-ok">readOnlyHint: true</span>
+                  <span class="badge">openWorldHint: false</span>
+                </div>
+              </div>
+              <p>
+                Searches BaldFade's English haircut guides by title, summary or tags, with a link to each guide.
+              </p>
+              <table class="meta-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Input</th>
+                    <td><code>query?: string, tag?: string, limit?: integer</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Output</th>
+                    <td><code>{ guides: [{ slug, title, summary, tags, url, updated_at }] }</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Limit</th>
+                    <td>Up to 10 matches per call.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3 class="tool-name">get_pricing</h3>
+                <div class="badges">
+                  <span class="badge badge-ok">readOnlyHint: true</span>
+                  <span class="badge">openWorldHint: false</span>
+                </div>
+              </div>
+              <p>
+                Returns single-image and credit-pack pricing, free watermarked preview availability, refund rules and the retention policy.
+              </p>
+              <table class="meta-table">
+                <tbody>
+                  <tr>
+                    <th scope="row">Input</th>
+                    <td><code>{}</code> (no parameters)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Output</th>
+                    <td><code>{ currency, single_image_usd, credit_packs, free_preview, refund_policy, retention, url }</code></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Side effects</th>
+                    <td>None. Does not take payments.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
           </div>
         </div>
       </section>
@@ -449,6 +536,9 @@
                   <option value="tools/list">tools/list — Discover tools</option>
                   <option value="list_styles">tools/call — list_styles</option>
                   <option value="norwood_info">tools/call — norwood_info</option>
+                  <option value="get_style_detail">tools/call — get_style_detail</option>
+                  <option value="search_guides">tools/call — search_guides</option>
+                  <option value="get_pricing">tools/call — get_pricing</option>
                   <option value="initialize">initialize — Handshake</option>
                 </select>
               </div>
@@ -604,8 +694,8 @@
             <details class="faq-item">
               <summary>Can AI assistants upload my portrait or generate an image over MCP?</summary>
               <p class="faq-answer">
-                No. By design, the MCP server only accepts tool names and the optional <code>gender</code>
-                argument. Portrait uploads, input safety checks, payments, and HD AI image generation happen
+                No. By design, the MCP server only accepts tool names and text arguments such as <code>gender</code>,
+                <code>slug</code> and <code>query</code>. Portrait uploads, input safety checks, payments, and HD AI image generation happen
                 exclusively on <a href="https://baldfade.net" target="_blank" rel="noopener">baldfade.net</a>.
               </p>
             </details>

@@ -37,7 +37,7 @@ Remote, stateless, read-only [Model Context Protocol (MCP)](https://modelcontext
 | **Transport** | Streamable HTTP (stateless JSON-RPC 2.0, MCP `2025-03-26`) |
 | **Authentication** | None — no API key, no OAuth, no account needed |
 | **Official MCP Registry ID** | `net.baldfade/baldfade` (`version: 1.0.0`) |
-| **Tools** | `list_styles`, `norwood_info`, `get_pricing` (`readOnlyHint: true`, `openWorldHint: false`) |
+| **Tools** | `list_styles`, `get_style_detail`, `search_guides`, `norwood_info`, `get_pricing` (`readOnlyHint: true`, `openWorldHint: false`) |
 | **Style Coverage** | 41 total styles (41 `male`, 40 `female`) |
 | **Photo Uploads via MCP** | None — previews are generated on [baldfade.net](https://baldfade.net) |
 | **CORS** | `Access-Control-Allow-Origin: *` (`POST`, `GET`, `OPTIONS`) |
@@ -130,11 +130,13 @@ Add a custom remote MCP connector pointing to `https://baldfade.net/api/mcp` wit
 
 ## Tools & Schemas
 
-All three tools are free, read-only, stateless, and declare `readOnlyHint: true` and `openWorldHint: false`.
+All five tools are free, read-only, stateless, and declare `readOnlyHint: true` and `openWorldHint: false`.
 
 | Tool | Purpose | Input Arguments | Output Fields |
 |---|---|---|---|
 | `list_styles` | Lists all hairstyles BaldFade can preview (bald, buzz cut, fades, tapers, crops, specialty), optionally filtered by gender, with canonical links to each style page. | `gender?: "male" \| "female"` | `styles[]`: `{ slug, name, genders[], page_url }` |
+| `get_style_detail` | Looks up one hairstyle by slug, with availability, a comparison table and FAQs where available. An unknown slug returns `isError: true` with suggested slugs. | `slug: string` (required) | `{ slug, name, genders[], page_url, summary, comparison, faqs[], preview_disclaimer }` |
+| `search_guides` | Searches BaldFade's English haircut guides by title, summary or tags. Returns up to ten matches. | `query?: string`, `tag?: string`, `limit?: integer` | `guides[]`: `{ slug, title, summary, tags[], url, updated_at }` |
 | `norwood_info` | Explains how the browser-based BaldFade Norwood Hairline Self-Check works and its non-diagnostic limits, with a link to the tool. | `{}` (none) | `{ summary, how_it_works[], limits, is_diagnosis, url }` |
 | `get_pricing` | Returns current verified single-image and credit-pack pricing, free watermarked preview availability, refund rules and 30-day retention policy. | `{}` (none) | `{ currency, single_image_usd, credit_packs[], free_preview, refund_policy, retention, url }` |
 
@@ -227,7 +229,7 @@ node scripts/verify-mcp.mjs
 
 ## Scope, Pricing & Privacy Boundaries
 
-- **MCP Server:** 100% free, read-only, and stateless. It receives only the tool name and optional `gender` argument — it **never** accepts photos, generates images, or processes payments.
+- **MCP Server:** 100% free, read-only, and stateless. It receives only the tool name and its text arguments (`gender`, `slug`, `query`, `tag`, `limit`) — it **never** accepts photos, generates images, or processes payments.
 - **Web Previews on [baldfade.net](https://baldfade.net):**
   - **Single HD image:** `$4.99 USD` per image, no account needed.
   - **Credit packs (sign-in required):** 3 credits `$9.99`, 5 credits `$14.99`, 10 credits `$24.99` (from `$2.50/image`, valid 365 days; soonest-expiring credits used first). Tax may apply depending on country.
@@ -246,7 +248,7 @@ No. Connect directly to `https://baldfade.net/api/mcp` with no credentials.
 No. Photo uploads and HD AI previews happen directly on [baldfade.net](https://baldfade.net).
 
 **How is `server.json` validated?**
-`scripts/verify-mcp.mjs` (also run automatically via GitHub Actions) validates `server.json` against the official `2025-12-11` MCP Registry schema requirements and smoke-tests live `initialize`, `tools/list`, `list_styles`, and `norwood_info` RPC calls.
+`scripts/verify-mcp.mjs` (also run automatically via GitHub Actions) validates `server.json` against the official `2025-12-11` MCP Registry schema requirements and smoke-tests live `initialize`, `tools/list` and all five tool calls.
 
 ---
 

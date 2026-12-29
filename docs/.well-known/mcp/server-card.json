@@ -26,6 +26,16 @@
       "openWorld": false
     },
     {
+      "name": "get_style_detail",
+      "readOnly": true,
+      "openWorld": false
+    },
+    {
+      "name": "search_guides",
+      "readOnly": true,
+      "openWorld": false
+    },
+    {
       "name": "norwood_info",
       "title": "About the Norwood hairline self-check",
       "readOnly": true,

@@ -103,7 +103,13 @@ async function main() {
 
   const listRes = await rpc("tools/list");
   const toolNames = (listRes.result?.tools || []).map((t) => t.name).sort();
-  assert.deepEqual(toolNames, ["get_pricing", "list_styles", "norwood_info"]);
+  const documented = toolsCatalog.tools.map((t) => t.name).sort();
+  assert.deepEqual(toolNames, documented, "Live tools drifted from docs/tools.json; update the docs");
+  assert.deepEqual(serverCard.tools.map((t) => t.name).sort(), documented, "server-card.json tools must match docs/tools.json");
+  for (const file of ["README.md", "llms.txt", "docs/llms-full.txt", "docs/index.html"]) {
+    const text = readText(file);
+    for (const name of documented) assert.ok(text.includes(name), `${file} does not mention ${name}`);
+  }
 
   const stylesAll = await rpc("tools/call", { name: "list_styles", arguments: {} });
   const liveStyles = stylesAll.result?.structuredContent?.styles || [];
@@ -111,6 +117,15 @@ async function main() {
 
   const stylesFemale = await rpc("tools/call", { name: "list_styles", arguments: { gender: "female" } });
   assert.equal(stylesFemale.result?.structuredContent?.styles?.length, toolsCatalog.counts.femaleStyles);
+
+  const detail = await rpc("tools/call", { name: "get_style_detail", arguments: { slug: "taper-fade" } });
+  assert.equal(detail.result?.structuredContent?.slug, "taper-fade");
+  assert.equal(detail.result?.structuredContent?.page_url, "https://baldfade.net/styles/taper-fade");
+
+  const guides = await rpc("tools/call", { name: "search_guides", arguments: { query: "fade", limit: 2 } });
+  const guideList = guides.result?.structuredContent?.guides || [];
+  assert.equal(guideList.length, 2);
+  assert.ok(guideList.every((g) => g.url.startsWith("https://baldfade.net/blog/")));
 
   const norwood = await rpc("tools/call", { name: "norwood_info", arguments: {} });
   assert.equal(norwood.result?.structuredContent?.is_diagnosis, false);
